@@ -1,0 +1,63 @@
+{
+  "name": "vspdb-autolisten",
+  "displayName": "vspdb auto-listen",
+  "description": "Keeps a debugpy listener running so `python -m vspdb` attaches and stops on entry with zero clicks.",
+  "version": "0.1.0",
+  "publisher": "vspdb",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "vspdb",
+    "debugpy",
+    "debugger",
+    "attach",
+    "stopOnEntry"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/vspdb.git",
+    "directory": "vspdb/vscode_extension"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/vspdb",
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/vspdb/issues"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vspdb.startListener",
+        "title": "vspdb: Start debug listener now"
+      }
+    ],
+    "configuration": {
+      "title": "vspdb",
+      "properties": {
+        "vspdb.host": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Host/interface the vspdb listener binds to (must match `python -m vspdb --host`)."
+        },
+        "vspdb.port": {
+          "type": "number",
+          "default": 5678,
+          "description": "Base port the vspdb listener uses (must match `python -m vspdb --port`)."
+        },
+        "vspdb.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start the listener when a window opens, and restart it after each debug session ends."
+        }
+      }
+    }
+  }
+}
